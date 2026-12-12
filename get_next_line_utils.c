@@ -66,3 +66,21 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	str[i] = '\0';
 	return (str);
 }
+
+char	*ft_strdup(const char *src)
+{
+	char	*dup;
+	size_t	i;
+
+	dup = malloc(sizeof(char) * (ft_strlen(src) + 1));
+	if (dup == 0)
+		return (0);
+	i = 0;
+	while (src[i] != '\0')
+	{
+		dup[i] = src[i];
+		i++;
+	}
+	dup[i] = src[i];
+	return (dup);
+}
