@@ -20,7 +20,7 @@ static char	*tmp_processing(int *end_bool, char **tmp, size_t i, char **line)
 		i++;
 	*line = malloc(sizeof(char) * (i + 2));
 	if (*line == 0)
-		return (0);
+		return (m_free(*line, *tmp, 0, 0));
 	i = 0;
 	while ((*tmp)[i] != '\n')
 	{
@@ -31,8 +31,10 @@ static char	*tmp_processing(int *end_bool, char **tmp, size_t i, char **line)
 	i++;
 	(*line)[i] = '\0';
 	freetmp = *tmp;
-	*tmp = ft_strdup(&(*tmp)[i]);
+	*tmp = strduprchr(&(*tmp)[i], 0, 0, 1);
 	free(freetmp);
+	if (*tmp == 0)
+		return (m_free(*line, *tmp, 0, 0));
 	return (*line);
 }
 
@@ -47,7 +49,7 @@ static char	*line_builder(ssize_t *bytes_read, int *end_bool,
 	if (*bytes_read == -1)
 		return (0);
 	buf[*bytes_read] = '\0';
-	while (ft_strchr((const char *)buf, 10) == 0)
+	while (strduprchr(0, buf, 10, 0) == 0)
 	{
 		freetmp = line;
 		line = ft_strjoin(freetmp, buf);
@@ -127,9 +129,9 @@ char	*get_next_line(int fd)
 		return (0);
 	if (tmp != 0)
 	{
-		if (ft_strchr(tmp, 10) != 0)
+		if (strduprchr(0, tmp, 10, 0) != 0)
 			return (tmp_processing(&end_bool, &tmp, 0, &line));
-		line = ft_strdup(tmp);
+		line = strduprchr(tmp, 0, 0, 1);
 		free(tmp);
 		tmp = 0;
 	}

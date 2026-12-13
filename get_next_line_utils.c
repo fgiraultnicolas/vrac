@@ -12,17 +12,22 @@
 
 #include "get_next_line.h"
 
-char	*ft_strchr(const char *s, int c)
+char	*m_free(void *p1, void *p2, void *p3, void *p4)
 {
-	while ((char)*s != '\0' && (char)*s != (char)c)
-		s++;
-	if ((char)*s == (char)c)
-		return ((char *)s);
-	else
-		return (0);
+	if (p1 != 0)
+		free(p1);
+	if (p2 != 0)
+		free(p2);
+	if (p3 != 0)
+		free(p3);
+	if (p4 != 0)
+		free(p4);
+	return (0);
 }
 
-size_t	ft_strlen(const char *str)
+// concatenate strlen and helper join to have space for one more func thatĺl serve the handling oof new fd
+
+static size_t	ft_strlen(const char *str)
 {
 	size_t	i;
 
@@ -67,20 +72,29 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	return (str);
 }
 
-char	*ft_strdup(const char *src)
+char	*strduprchr(const char *src, const char *s, int c, int dbool)
 {
 	char	*dup;
 	size_t	i;
 
-	dup = malloc(sizeof(char) * (ft_strlen(src) + 1));
-	if (dup == 0)
-		return (0);
-	i = 0;
-	while (src[i] != '\0')
+	if (dbool == 1)
 	{
+		dup = malloc(sizeof(char) * (ft_strlen(src) + 1));
+		if (dup == 0)
+			return (0);
+		i = 0;
+		while (src[i] != '\0')
+		{
+			dup[i] = src[i];
+			i++;
+		}
 		dup[i] = src[i];
-		i++;
+		return (dup);
 	}
-	dup[i] = src[i];
-	return (dup);
+		while ((char)*s != '\0' && (char)*s != (char)c)
+			s++;
+		if ((char)*s == (char)c)
+			return ((char *)s);
+		else
+			return (0);
 }

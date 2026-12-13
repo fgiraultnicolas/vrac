@@ -21,10 +21,9 @@
 
 // prototypes
 
-char			*get_next_line(int fd);
-char			*ft_strchr(const char *s, int c);
-size_t			ft_strlen(const char *str);
-char			*ft_strjoin(char const *s1, char const *s2);
-char			*ft_strdup(const char *src);
+char	*get_next_line(int fd);
+char	*ft_strjoin(char const *s1, char const *s2);
+char	*strduprchr(const char *src, const char *s, int c, int dbool);
+char	*m_free(void *p1, void *p2, void *p3, void *p4);
 
 #endif
